@@ -1,8 +1,8 @@
 <img src="banner.png" alt="WIYREN: The decision layer for onchain agents" width="100%">
 
-## A neural model for every user
+## A personalized neural model for your onchain agent
 
-WIYREN learns what each user approves, then determines when their agent can act and when it requires their confirmation. It operates between the agent and its execution function, and evaluates every trade or payment before execution.
+WIYREN learns what you approve, then determines when the agent can act and when it requires your confirmation. It operates between the agent and its execution function, and evaluates every trade or payment before execution.
 
 ```
 agent action  ->  hard limits  ->  user model  ->  execute | confirm
