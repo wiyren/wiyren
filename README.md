@@ -2,25 +2,25 @@
 
 ## A neural model for every user
 
-WIYREN sits between an agent and its execution function. It scores each trade or payment before it runs, then makes one decision: run it, or ask the user.
+WIYREN learns what each user approves, then determines when their agent can act and when it requires their confirmation. It operates between the agent and its execution function, and evaluates every trade or payment before execution.
 
 ```
-agent action  ->  hard limits  ->  user model  ->  run | ask
-                                       ^             |
-                                       └── answer ───┘
+agent action  ->  hard limits  ->  user model  ->  execute | confirm
+                                       ^                 |
+                                       └──── response ───┘
 ```
 
 ### Architecture
 
-| Component | What it does |
+| Component | Function |
 |---|---|
-| **Per-user neural network** | Trained only on what that user approves and declines |
-| **95% confidence gate** | Below the threshold, the agent asks |
-| **Champion vs challenger** | A new model must out-predict the live one before it takes over |
-| **Automatic rollback** | If the live model gets clearly worse, WIYREN restores the previous version or goes back to asking |
-| **Random checks** | 5% of confident actions still go to the user, to test the model |
-| **Hard limits** | Spending caps sit outside the model. It cannot override them |
-| **Local data** | Answers stay on the machine that runs the SDK |
+| **Per-user neural network** | Trained exclusively on the approvals and rejections of a single user |
+| **95% confidence threshold** | Actions below the threshold require confirmation |
+| **Champion and challenger evaluation** | A new model replaces the active one only after more accurate predictions |
+| **Automatic rollback** | If accuracy declines, the previous model is restored or confirmation is required again |
+| **Random verification** | 5% of high-confidence actions are still sent for confirmation |
+| **Deterministic limits** | Spending limits are enforced outside the model and cannot be overridden by it |
+| **Local storage** | Approval data remains on the machine that runs the SDK |
 
 ### Integration
 
@@ -32,6 +32,6 @@ const run = wiyren.wrap(agent.run, {
 });
 ```
 
-WIYREN never decides what to buy or whom to pay. It only decides whether to ask.
+WIYREN does not select trades or recipients. It determines only whether an action requires confirmation.
 
-The code has not been audited. Do not use it to control real funds.
+The code has not been audited and must not be used to control real funds.
