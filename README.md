@@ -1,22 +1,37 @@
-<img src="banner.png" alt="WIYREN: Agents that learn when to ask" width="100%">
+<img src="banner.png" alt="WIYREN: The decision layer for onchain agents" width="100%">
 
-## The personal decision layer for onchain agents
+## A neural model for every user
 
-AI agents can trade and pay onchain. The hard part is knowing when to ask first. Ask too often and people stop reading. Ask too rarely and the agent may act against their preferences.
+WIYREN sits between an agent and its execution function. It scores each trade or payment before it runs, then makes one decision: run it, or ask the user.
 
-WIYREN learns what each user approves or declines, helping your agent decide when to ask and when to act.
+```
+agent action  ->  hard limits  ->  user model  ->  run | ask
+                                       ^             |
+                                       └── answer ───┘
+```
 
-### How it works
+### Architecture
 
-1. **It starts by asking.** The first 20 actions always need the user's answer.
-2. **It learns from each answer.** Every user gets their own model.
-3. **It acts only when confident.** Actions the user would likely approve can run. Anything uncertain goes back to the user.
-4. **It keeps checking itself.** Some actions it would run automatically are still sent for approval, to test whether it is right.
+| Component | What it does |
+|---|---|
+| **Per-user neural network** | Trained only on what that user approves and declines |
+| **95% confidence gate** | Below the threshold, the agent asks |
+| **Champion vs challenger** | A new model must out-predict the live one before it takes over |
+| **Automatic rollback** | If the live model gets clearly worse, WIYREN restores the previous version or goes back to asking |
+| **Random checks** | 5% of confident actions still go to the user, to test the model |
+| **Hard limits** | Spending caps sit outside the model. It cannot override them |
+| **Local data** | Answers stay on the machine that runs the SDK |
 
-A daily limit caps how much can run automatically. Large payments, high fees and high slippage always ask first.
+### Integration
+
+```js
+const run = wiyren.wrap(agent.run, {
+  user: 'user-123',
+  limits: { maxUsd: 500, maxAutoUsdPerDay: 1000 },
+  ask: action => showApproveButton(action),
+});
+```
 
 WIYREN never decides what to buy or whom to pay. It only decides whether to ask.
 
-### Status
-
-Early prototype. The SDK is not published yet, has not been audited and should not be used with real funds. Nothing is deployed onchain.
+The code has not been audited. Do not use it to control real funds.
