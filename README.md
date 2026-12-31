@@ -18,7 +18,7 @@ agent action  ->  hard limits  ->  user model  ->  execute | confirm
 | **95% confidence threshold** | Actions below the threshold require confirmation |
 | **Champion and challenger evaluation** | A new model replaces the active one only after more accurate predictions |
 | **Automatic rollback** | If accuracy declines, the previous model is restored or confirmation is required again |
-| **Random verification** | 5% of high-confidence actions are still sent for confirmation |
+| **Random confirmation** | 5% of high-confidence actions are still sent for confirmation |
 | **Deterministic limits** | Spending limits are enforced outside the model and cannot be overridden by it |
 | **Local storage** | Approval data remains on the machine that runs the SDK |
 
