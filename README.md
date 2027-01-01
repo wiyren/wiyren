@@ -1,8 +1,10 @@
-<img src="banner.png" alt="WIYREN: The decision layer for onchain agents" width="100%">
+<img src="banner.png" alt="WIYREN: Adaptive approval engine for onchain agents" width="100%">
 
-## A personalized neural model for your onchain agent
+## Adaptive approval engine for onchain agents
 
-WIYREN learns what you approve, then determines when the agent can act and when it requires your confirmation. It operates between the agent and its execution function, and evaluates every trade or payment before execution.
+Open-source SDK with a personalized model for each user.
+
+WIYREN learns from the swaps and transfers you approve or decline, then determines when the agent can act and when it requires your confirmation. It operates between the agent and its execution function, and evaluates every trade or payment before execution.
 
 ```
 agent action  ->  hard limits  ->  user model  ->  execute | confirm
